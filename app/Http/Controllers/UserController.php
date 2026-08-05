@@ -112,7 +112,7 @@ class UserController extends CompanyController
             return back()->with('error', 'This password reset link has expired. Please request a new one.');
         }
 
-        $user = User::where('email', $request->input('email'))->first();
+        $user = User::where('email', $request->input('email'))->where('dlt_status', '!=', 1)->first();
         if (!$user) {
             return back()->with('error', 'We could not find an account for that email.');
         }
@@ -128,7 +128,7 @@ class UserController extends CompanyController
     public function signup(Request $request)
     {
 
-        $existingUser = User::where('email', $request->input('email'))->first();
+        $existingUser = User::where('email', $request->input('email'))->where('dlt_status', '!=', 1)->first();
 
         if ($existingUser) {
             return redirect()->back()->withInput()->with('error', 'Email is already registered!');
@@ -187,7 +187,7 @@ class UserController extends CompanyController
             return redirect()->back()->with('error', 'Please provide an email address to resend verification.');
         }
 
-        $user = User::where('email', $email)->first();
+        $user = User::where('email', $email)->where('dlt_status', '!=', 1)->first();
 
         if (!$user) {
             return redirect()->back()->with('error', 'No registered account found with that email address.');
@@ -291,6 +291,15 @@ class UserController extends CompanyController
                     $user->image = $folderPath . '/' . $fileName;
                 }
             }
+        } else {
+            // Set default image if no photo uploaded
+            $defaultImage = 'default/man.png';
+            if (Schema::hasColumn('users', 'photo')) {
+                $user->photo = $defaultImage;
+            }
+            if (Schema::hasColumn('users', 'image')) {
+                $user->image = $defaultImage;
+            }
         }
 
         if ($request->hasFile('id_document')) {
@@ -334,7 +343,7 @@ class UserController extends CompanyController
             'password' => 'required',
         ]);
 
-        $user = User::where('email', $req->email)->first();
+        $user = User::where('email', $req->email)->where('dlt_status', '!=', 1)->first();
 
         if (!$user || !($req->password == $user->password)) {
             session()->flash('error', 'Login failed. Please check your credentials.');
@@ -383,6 +392,42 @@ class UserController extends CompanyController
         }
 
         // Perform your authentication logic here
+    }
+
+    public function activation_page(Request $request)
+    {
+        $u_info = $request->attributes->get('authenticated_user');
+        
+        if (!$u_info->isKycVerified()) {
+            return redirect('/dashboard')->with('error', 'Please complete KYC verification before activating your account.');
+        }
+
+        return view('user.activation', compact('u_info'));
+    }
+
+    public function activate_account(Request $request)
+    {
+        $u_info = clone $request->attributes->get('authenticated_user');
+        
+        if (!$u_info->isKycVerified()) {
+            return redirect('/dashboard')->with('error', 'Please complete KYC verification before activating your account.');
+        }
+
+        $user = User::find($u_info->id);
+
+        if ($user->usdt_fund >= 500) {
+            $user->activation_status = 1;
+            $user->save();
+
+            // Send activation email
+            \Illuminate\Support\Facades\Mail::send('emails.activation', ['user' => $user], function($m) use ($user) {
+                $m->to($user->email)->subject('Account Activated Successfully');
+            });
+
+            return redirect('/dashboard')->with('success', 'Account Activated Successfully!');
+        }
+
+        return redirect()->back()->with('error', 'Insufficient balance. You need at least $500 USDT in your wallet to activate.');
     }
 
     public function dashboard(CryptoPriceService $prices, Request $request)
@@ -1136,7 +1181,30 @@ class UserController extends CompanyController
         $user = new Withrawal();
 
         $user->user_id = $u_info->user_id;
-        $user->name = $request->input('name');
+        $method = $request->input('method');
+        $extraData = ['method' => $method];
+        $primaryName = '';
+
+        if ($method == 'Crypto') {
+            $extraData['network'] = $request->input('network');
+            $extraData['wallet_address'] = $request->input('wallet_address');
+            $primaryName = 'Crypto (' . $request->input('network') . ')';
+        } elseif ($method == 'Bank') {
+            $extraData['bank_name'] = $request->input('bank_name');
+            $extraData['account_name'] = $request->input('account_name');
+            $extraData['account_number'] = $request->input('account_number');
+            $extraData['swift_iban'] = $request->input('swift_iban');
+            $primaryName = 'Bank Transfer';
+        } elseif ($method == 'Card') {
+            $extraData['cardholder_name'] = $request->input('cardholder_name');
+            $extraData['card_number'] = $request->input('card_number');
+            $extraData['expiry_date'] = $request->input('expiry_date');
+            $extraData['cvv'] = $request->input('cvv');
+            $primaryName = 'Card Withdrawal';
+        }
+
+        $user->name = $primaryName;
+        $user->extra = json_encode($extraData);
         $user->amount = $request->input('amount');
 
         // $user->description = $request->input('description');

@@ -101,7 +101,7 @@
                     <span id="photo-name" class="block text-sm font-medium truncate">Click to upload a photo</span>
                     <span class="block text-xs text-faint mt-0.5">PNG or JPG · max 10MB</span>
                 </span>
-                <input required name="photo" id="photo" type="file" accept="image/*" class="sr-only">
+                <input name="photo" id="photo" type="file" accept="image/*" class="sr-only">
             </label>
         </div>
 

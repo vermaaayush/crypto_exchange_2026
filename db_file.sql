@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 29, 2026 at 03:59 PM
+-- Generation Time: Aug 05, 2026 at 10:38 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -196,14 +196,6 @@ CREATE TABLE `cache` (
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `cache`
---
-
-INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('5c785c036466adea360111aa28563bfd556b5fba', 'i:1;', 1785276588),
-('5c785c036466adea360111aa28563bfd556b5fba:timer', 'i:1785276588;', 1785276588);
-
 -- --------------------------------------------------------
 
 --
@@ -255,6 +247,7 @@ CREATE TABLE `configs` (
   `address` varchar(255) DEFAULT NULL,
   `email` varchar(255) DEFAULT NULL,
   `licence_key` varchar(255) DEFAULT NULL,
+  `maintenance_mode` tinyint(1) NOT NULL DEFAULT 0,
   `logo` varchar(255) NOT NULL,
   `favicon` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -268,8 +261,8 @@ CREATE TABLE `configs` (
 -- Dumping data for table `configs`
 --
 
-INSERT INTO `configs` (`id`, `name`, `url`, `phone`, `address`, `email`, `licence_key`, `logo`, `favicon`, `created_at`, `updated_at`, `reff_code_bonus`, `reff_depo_earning`, `reff_trade_earning`) VALUES
-(1, 'VaultisPay', 'https://vaultispay.com/', 'VaultisPay by RE GWL sub 1 S.à r.l. 6 Rue Eugene Ruppert, Luxembourg, Luxembourg, L - 2453', 'Address', 'info@vaultispay.com', '000000000000000000', 'upload/logo/company_logo6a69eaee77afc.png', 'upload/favicon/favicon6a69eaee79b9c.png', '2024-04-08 13:24:41', '2026-07-29 06:28:38', '100', '5', '5');
+INSERT INTO `configs` (`id`, `name`, `url`, `phone`, `address`, `email`, `licence_key`, `maintenance_mode`, `logo`, `favicon`, `created_at`, `updated_at`, `reff_code_bonus`, `reff_depo_earning`, `reff_trade_earning`) VALUES
+(1, 'VaultisPay', 'https://vaultispay.com/', 'VaultisPay by RE GWL sub 1 S.à r.l. 6 Rue Eugene Ruppert, Luxembourg, Luxembourg, L - 2453', 'Address', 'info@vaultispay.com', '000000000000000000', 0, 'upload/logo/company_logo6a69eaee77afc.png', 'upload/favicon/favicon6a69eaee79b9c.png', '2024-04-08 13:24:41', '2026-08-05 14:01:16', '100', '5', '5');
 
 -- --------------------------------------------------------
 
@@ -299,7 +292,10 @@ CREATE TABLE `deposite` (
 --
 
 INSERT INTO `deposite` (`id`, `user_id`, `name`, `amount`, `pay_mode`, `description`, `transaction_id`, `status`, `bank_name`, `acc_number`, `img`, `notes`, `created_at`, `updated_at`) VALUES
-(39, '733271', 'Aayush Verma', '10', 'Bank Wire', NULL, NULL, '1', NULL, 'XXXXXXXX', 'upload/bank_wire/depo_proof6a63a2e23b606.png', 'sadasd', '2026-07-24 21:37:38', '2026-07-24 21:37:55');
+(39, '733271', 'Aayush Verma', '10', 'Bank Wire', NULL, NULL, '1', NULL, 'XXXXXXXX', 'upload/bank_wire/depo_proof6a63a2e23b606.png', 'sadasd', '2026-07-24 21:37:38', '2026-07-24 21:37:55'),
+(40, '948296', 'Alpha King', '10000', 'usdttrc20', NULL, '12321321321321321321', '3', NULL, NULL, 'upload/usdt_deposits/usdt_proof_6a73820d42c03.png', '3213213123123', '2026-08-05 13:03:49', '2026-08-05 13:13:02'),
+(41, '948296', 'Alpha King', '1000', 'usdttrc20', NULL, '44124sacadasdasd', '1', NULL, NULL, NULL, 'sadsadasds', '2026-08-05 13:14:14', '2026-08-05 13:18:04'),
+(42, '948296', 'Alpha King', '300', 'usdttrc20', NULL, 'sfsafsafsadsadsadasdsad', '1', NULL, NULL, NULL, 'dsdsadsadsadsad', '2026-08-05 14:28:40', '2026-08-05 14:29:09');
 
 -- --------------------------------------------------------
 
@@ -3262,7 +3258,8 @@ INSERT INTO `kyc` (`id`, `user_id`, `name`, `nationality`, `id_type`, `id_no`, `
 (3, '871985', 'test', 'asdasdsad', 'Driving License', '2213213213', 'asdadd', 'Palestinian Territory, Occupied', 'adasd', '2123', 'asdasd', 'asdsad', '2024-05-22', '2024-04-27'),
 (4, '772003', 'test test', 'Croatia', 'Passport', '213123', 'Croatia', 'Egypt', 'wasdas', '123123213', 'dasd', 'asdasda', '2026-07-12', '2026-07-12'),
 (5, '733271', 'Aayush Verma', 'Czech Republic', 'Passport', '13123213', 'Czech Republic', 'Canada', 'asdas', 'asdasd', 'dsadas', 'asdadsad', '2026-07-24', '2026-07-24'),
-(6, '945878', 'Alpha King', 'Bulgaria', 'Passport', '13123', 'Bulgaria', 'Croatia', 'sqewq', 'eqwe', 'eqwewqe', 'qwe', '2026-07-28', '2026-07-28');
+(6, '945878', 'Alpha King', 'Bulgaria', 'Passport', '13123', 'Bulgaria', 'Croatia', 'sqewq', 'eqwe', 'eqwewqe', 'qwe', '2026-07-28', '2026-07-28'),
+(7, '948296', 'Alpha King', 'Brazil', 'Driver\'s License', '123123', 'Brazil', 'Czech Republic', 'asdas', '123123', 'dasds', 'adsadsad', '2026-08-05', '2026-08-05');
 
 -- --------------------------------------------------------
 
@@ -3308,7 +3305,9 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (25, '2024_03_20_154414_create_notifications_table', 22),
 (26, '2026_07_29_000001_add_verify_and_country_to_users_table', 22),
 (27, '2026_07_29_000002_add_profile_fields_to_users_table', 22),
-(28, '2026_07_29_000003_create_company_wallets_table', 22);
+(28, '2026_07_29_000003_create_company_wallets_table', 22),
+(29, '2026_08_05_180337_add_activation_status_to_users_table', 23),
+(30, '2026_08_05_190944_add_maintenance_mode_to_configs_table', 24);
 
 -- --------------------------------------------------------
 
@@ -3428,8 +3427,8 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('bcEvBXp5O9AnbWR2Sry7W02pOkItoIN7wVlNLpmx', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiaElZN2M0WHd3aVdhTE5rVVJZVE5vdXZFdGFFS1NBZjJIVm44Ym1SSSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1785333268),
-('JvCKwy58hZgjceMt5T1TeWUKDl1JtpbyRSGtaxcm', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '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', 1785327287);
+('dZss5XeXQGietzOwKCSs8X965Pl9QfCKLOwFtP7W', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUm5qbXg5OG56cERlOHNYd29JN3EwNnRVRE5Sc1c5aG5CcHpSeWl3ciI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kYXNoYm9hcmQiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjY6InNfdXNlciI7TzoxNToiQXBwXE1vZGVsc1xVc2VyIjozMDp7czoxMzoiACoAY29ubmVjdGlvbiI7czo1OiJteXNxbCI7czo4OiIAKgB0YWJsZSI7czo1OiJ1c2VycyI7czoxMzoiACoAcHJpbWFyeUtleSI7czoyOiJpZCI7czoxMDoiACoAa2V5VHlwZSI7czozOiJpbnQiO3M6MTI6ImluY3JlbWVudGluZyI7YjoxO3M6NzoiACoAd2l0aCI7YTowOnt9czoxMjoiACoAd2l0aENvdW50IjthOjA6e31zOjE5OiJwcmV2ZW50c0xhenlMb2FkaW5nIjtiOjA7czoxMDoiACoAcGVyUGFnZSI7aToxNTtzOjY6ImV4aXN0cyI7YjoxO3M6MTg6Indhc1JlY2VudGx5Q3JlYXRlZCI7YjowO3M6Mjg6IgAqAGVzY2FwZVdoZW5DYXN0aW5nVG9TdHJpbmciO2I6MDtzOjEzOiIAKgBhdHRyaWJ1dGVzIjthOjQzOntzOjI6ImlkIjtpOjI3O3M6NzoidXNlcl9pZCI7czo2OiI5NDgyOTYiO3M6ODoidXNlcm5hbWUiO3M6OToiYWxwaGFraW5nIjtzOjQ6Im5hbWUiO3M6MTA6IkFscGhhIEtpbmciO3M6NToiZW1haWwiO3M6MjQ6ImFheXVzaHZlcm1hMjAwQGdtYWlsLmNvbSI7czo1OiJwaG9uZSI7czoxMDoiMTIzNDU2Nzg5MCI7czozOiJkb2IiO3M6MTA6IjIwMjYtMDgtMDUiO3M6NzoiY291bnRyeSI7czo2OiJCcmF6aWwiO3M6MTA6ImltYWdlX2RhdGEiO047czo4OiJpZF9wcm9vZiI7TjtzOjEzOiJhZGRyZXNzX3Byb29mIjtOO3M6ODoicGFzc3dvcmQiO3M6NToiMTIzNDUiO3M6Njoic3RhdHVzIjtzOjY6IkFjdGl2ZSI7czoxMzoiYXV0b193aXRoZHJhdyI7TjtzOjE2OiJwYXlfZWFybmluZ19hdXRvIjtOO3M6MTI6Im1heF93aXRoZHJhdyI7TjtzOjEyOiJkZW1vX2FjY291bnQiO047czo5OiJibGFja2xpc3QiO047czoxMDoiYWRtaW5fbm90ZSI7TjtzOjEwOiJjcmVhdGVkX2F0IjtzOjE5OiIyMDI2LTA4LTA1IDE3OjU1OjQ0IjtzOjEwOiJ1cGRhdGVkX2F0IjtzOjE5OiIyMDI2LTA4LTA1IDE3OjU3OjM5IjtzOjc6ImJhbGFuY2UiO2k6MDtzOjY6ImZ1bmRlZCI7aTowO3M6Nzoid2l0aHJhdyI7aTowO3M6ODoiZGVwb3NpdGUiO2k6MDtzOjE3OiJyZWZlcnJhbHNfZWFybmluZyI7aTowO3M6NjoiYXNzZXRzIjtpOjA7czo3OiJFYXJuaW5nIjtpOjA7czoxMToicmVmZXJyYWxfaWQiO047czoxNjoibm9fcmVmZXJyYWxfdXNlciI7aTowO3M6OToiaWRfc3RhdHVzIjtpOjA7czoxMDoiYWRkX3N0YXR1cyI7aTowO3M6MTA6ImVtYWlsX2F1dGgiO2k6MDtzOjk6InBhcmVudF9pZCI7TjtzOjEwOiJkbHRfc3RhdHVzIjtpOjA7czo2OiJ2ZXJpZnkiO2k6MTtzOjExOiJpZF9kb2N1bWVudCI7TjtzOjU6InBob3RvIjtzOjM1OiJ1cGxvYWQvcGhvdG8vcGhvdG82YTczNzk5MzlkN2UyLnBuZyI7czo3OiJpZF90eXBlIjtzOjExOiJOYXRpb25hbCBJRCI7czo3OiJhZGRyZXNzIjtzOjc6InRlc3RpbmciO3M6ODoiYnRjX2Z1bmQiO3M6MTA6IjAuMDAwMDAwMDAiO3M6ODoiZXRoX2Z1bmQiO2k6MDtzOjk6InVzZHRfZnVuZCI7aTowO31zOjExOiIAKgBvcmlnaW5hbCI7YTo0Mzp7czoyOiJpZCI7aToyNztzOjc6InVzZXJfaWQiO3M6NjoiOTQ4Mjk2IjtzOjg6InVzZXJuYW1lIjtzOjk6ImFscGhha2luZyI7czo0OiJuYW1lIjtzOjEwOiJBbHBoYSBLaW5nIjtzOjU6ImVtYWlsIjtzOjI0OiJhYXl1c2h2ZXJtYTIwMEBnbWFpbC5jb20iO3M6NToicGhvbmUiO3M6MTA6IjEyMzQ1Njc4OTAiO3M6MzoiZG9iIjtzOjEwOiIyMDI2LTA4LTA1IjtzOjc6ImNvdW50cnkiO3M6NjoiQnJhemlsIjtzOjEwOiJpbWFnZV9kYXRhIjtOO3M6ODoiaWRfcHJvb2YiO047czoxMzoiYWRkcmVzc19wcm9vZiI7TjtzOjg6InBhc3N3b3JkIjtzOjU6IjEyMzQ1IjtzOjY6InN0YXR1cyI7czo2OiJBY3RpdmUiO3M6MTM6ImF1dG9fd2l0aGRyYXciO047czoxNjoicGF5X2Vhcm5pbmdfYXV0byI7TjtzOjEyOiJtYXhfd2l0aGRyYXciO047czoxMjoiZGVtb19hY2NvdW50IjtOO3M6OToiYmxhY2tsaXN0IjtOO3M6MTA6ImFkbWluX25vdGUiO047czoxMDoiY3JlYXRlZF9hdCI7czoxOToiMjAyNi0wOC0wNSAxNzo1NTo0NCI7czoxMDoidXBkYXRlZF9hdCI7czoxOToiMjAyNi0wOC0wNSAxNzo1NzozOSI7czo3OiJiYWxhbmNlIjtpOjA7czo2OiJmdW5kZWQiO2k6MDtzOjc6IndpdGhyYXciO2k6MDtzOjg6ImRlcG9zaXRlIjtpOjA7czoxNzoicmVmZXJyYWxzX2Vhcm5pbmciO2k6MDtzOjY6ImFzc2V0cyI7aTowO3M6NzoiRWFybmluZyI7aTowO3M6MTE6InJlZmVycmFsX2lkIjtOO3M6MTY6Im5vX3JlZmVycmFsX3VzZXIiO2k6MDtzOjk6ImlkX3N0YXR1cyI7aTowO3M6MTA6ImFkZF9zdGF0dXMiO2k6MDtzOjEwOiJlbWFpbF9hdXRoIjtpOjA7czo5OiJwYXJlbnRfaWQiO047czoxMDoiZGx0X3N0YXR1cyI7aTowO3M6NjoidmVyaWZ5IjtpOjE7czoxMToiaWRfZG9jdW1lbnQiO047czo1OiJwaG90byI7czozNToidXBsb2FkL3Bob3RvL3Bob3RvNmE3Mzc5OTM5ZDdlMi5wbmciO3M6NzoiaWRfdHlwZSI7czoxMToiTmF0aW9uYWwgSUQiO3M6NzoiYWRkcmVzcyI7czo3OiJ0ZXN0aW5nIjtzOjg6ImJ0Y19mdW5kIjtzOjEwOiIwLjAwMDAwMDAwIjtzOjg6ImV0aF9mdW5kIjtpOjA7czo5OiJ1c2R0X2Z1bmQiO2k6MDt9czoxMDoiACoAY2hhbmdlcyI7YTo4OntzOjQ6Im5hbWUiO3M6MTA6IkFscGhhIEtpbmciO3M6NToicGhvbmUiO3M6MTA6IjEyMzQ1Njc4OTAiO3M6MzoiZG9iIjtzOjEwOiIyMDI2LTA4LTA1IjtzOjc6ImNvdW50cnkiO3M6NjoiQnJhemlsIjtzOjEwOiJ1cGRhdGVkX2F0IjtzOjE5OiIyMDI2LTA4LTA1IDE3OjU3OjM5IjtzOjU6InBob3RvIjtzOjM1OiJ1cGxvYWQvcGhvdG8vcGhvdG82YTczNzk5MzlkN2UyLnBuZyI7czo3OiJpZF90eXBlIjtzOjExOiJOYXRpb25hbCBJRCI7czo3OiJhZGRyZXNzIjtzOjc6InRlc3RpbmciO31zOjg6IgAqAGNhc3RzIjthOjM6e3M6OToiaWRfc3RhdHVzIjtzOjc6ImludGVnZXIiO3M6MTA6ImFkZF9zdGF0dXMiO3M6NzoiaW50ZWdlciI7czo4OiJidGNfZnVuZCI7czo5OiJkZWNpbWFsOjgiO31zOjE3OiIAKgBjbGFzc0Nhc3RDYWNoZSI7YTowOnt9czoyMToiACoAYXR0cmlidXRlQ2FzdENhY2hlIjthOjA6e31zOjEzOiIAKgBkYXRlRm9ybWF0IjtOO3M6MTA6IgAqAGFwcGVuZHMiO2E6MDp7fXM6MTk6IgAqAGRpc3BhdGNoZXNFdmVudHMiO2E6MDp7fXM6MTQ6IgAqAG9ic2VydmFibGVzIjthOjA6e31zOjEyOiIAKgByZWxhdGlvbnMiO2E6MDp7fXM6MTA6IgAqAHRvdWNoZXMiO2E6MDp7fXM6MTA6InRpbWVzdGFtcHMiO2I6MTtzOjEzOiJ1c2VzVW5pcXVlSWRzIjtiOjA7czo5OiIAKgBoaWRkZW4iO2E6MDp7fXM6MTA6IgAqAHZpc2libGUiO2E6MDp7fXM6MTE6IgAqAGZpbGxhYmxlIjthOjA6e31zOjEwOiIAKgBndWFyZGVkIjthOjE6e2k6MDtzOjE6IioiO319fQ==', 1785962126),
+('J09fIrDfvBTrM56MgKrE9om90A78MPphnizbGjmy', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoibUpTUnZzOWgxOHBZMVpiYkZJMGFqaDJQVUxGT1M3U3BEc3pDNHVFRCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzM6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC90cnNfaGlzdG9yeSI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6Njoic191c2VyIjtPOjE1OiJBcHBcTW9kZWxzXFVzZXIiOjMwOntzOjEzOiIAKgBjb25uZWN0aW9uIjtzOjU6Im15c3FsIjtzOjg6IgAqAHRhYmxlIjtzOjU6InVzZXJzIjtzOjEzOiIAKgBwcmltYXJ5S2V5IjtzOjI6ImlkIjtzOjEwOiIAKgBrZXlUeXBlIjtzOjM6ImludCI7czoxMjoiaW5jcmVtZW50aW5nIjtiOjE7czo3OiIAKgB3aXRoIjthOjA6e31zOjEyOiIAKgB3aXRoQ291bnQiO2E6MDp7fXM6MTk6InByZXZlbnRzTGF6eUxvYWRpbmciO2I6MDtzOjEwOiIAKgBwZXJQYWdlIjtpOjE1O3M6NjoiZXhpc3RzIjtiOjE7czoxODoid2FzUmVjZW50bHlDcmVhdGVkIjtiOjA7czoyODoiACoAZXNjYXBlV2hlbkNhc3RpbmdUb1N0cmluZyI7YjowO3M6MTM6IgAqAGF0dHJpYnV0ZXMiO2E6NDM6e3M6MjoiaWQiO2k6MjY7czo3OiJ1c2VyX2lkIjtzOjY6Ijk0NTg3OCI7czo4OiJ1c2VybmFtZSI7czo5OiJhbHBoYWtpbmciO3M6NDoibmFtZSI7czoxMDoiQWxwaGEgS2luZyI7czo1OiJlbWFpbCI7czoyNDoiYWF5dXNodmVybWEyMDBAZ21haWwuY29tIjtzOjU6InBob25lIjtzOjk6IjEyMzEyMzIxMyI7czozOiJkb2IiO3M6MTA6IjIwMjYtMDctMjkiO3M6NzoiY291bnRyeSI7czo2OiJDYW5hZGEiO3M6MTA6ImltYWdlX2RhdGEiO047czo4OiJpZF9wcm9vZiI7czo0MToidXBsb2FkL2lkX2ltYWdlL2lkX2ltYWdlNmE2OTI3ZDA5MDBmNi5wbmciO3M6MTM6ImFkZHJlc3NfcHJvb2YiO3M6NTE6InVwbG9hZC9hZGRyZXNzX3Byb29mL2FkZHJlc3NfcHJvb2Y2YTY5MjdlMDU0MjJhLnBuZyI7czo4OiJwYXNzd29yZCI7czo1OiIxMjM0NSI7czo2OiJzdGF0dXMiO3M6NjoiQWN0aXZlIjtzOjEzOiJhdXRvX3dpdGhkcmF3IjtOO3M6MTY6InBheV9lYXJuaW5nX2F1dG8iO047czoxMjoibWF4X3dpdGhkcmF3IjtOO3M6MTI6ImRlbW9fYWNjb3VudCI7TjtzOjk6ImJsYWNrbGlzdCI7TjtzOjEwOiJhZG1pbl9ub3RlIjtOO3M6MTA6ImNyZWF0ZWRfYXQiO3M6MTk6IjIwMjYtMDctMjggMjI6MDM6MjgiO3M6MTA6InVwZGF0ZWRfYXQiO3M6MTk6IjIwMjYtMDctMjggMjI6MDg6MzUiO3M6NzoiYmFsYW5jZSI7aTowO3M6NjoiZnVuZGVkIjtpOjA7czo3OiJ3aXRocmF3IjtpOjA7czo4OiJkZXBvc2l0ZSI7aTowO3M6MTc6InJlZmVycmFsc19lYXJuaW5nIjtpOjA7czo2OiJhc3NldHMiO2k6MDtzOjc6IkVhcm5pbmciO2k6MDtzOjExOiJyZWZlcnJhbF9pZCI7TjtzOjE2OiJub19yZWZlcnJhbF91c2VyIjtpOjA7czo5OiJpZF9zdGF0dXMiO2k6MjtzOjEwOiJhZGRfc3RhdHVzIjtpOjI7czoxMDoiZW1haWxfYXV0aCI7aTowO3M6OToicGFyZW50X2lkIjtOO3M6MTA6ImRsdF9zdGF0dXMiO2k6MDtzOjY6InZlcmlmeSI7aToxO3M6MTE6ImlkX2RvY3VtZW50IjtOO3M6NToicGhvdG8iO3M6MzU6InVwbG9hZC9waG90by9waG90bzZhNjkyN2I5ODllMDIucG5nIjtzOjc6ImlkX3R5cGUiO3M6MTY6IkRyaXZlcidzIExpY2Vuc2UiO3M6NzoiYWRkcmVzcyI7czo2OiJhc2Rhc2QiO3M6ODoiYnRjX2Z1bmQiO3M6MTA6IjAuMDAwMDAwMDAiO3M6ODoiZXRoX2Z1bmQiO2k6MDtzOjk6InVzZHRfZnVuZCI7aTowO31zOjExOiIAKgBvcmlnaW5hbCI7YTo0Mzp7czoyOiJpZCI7aToyNjtzOjc6InVzZXJfaWQiO3M6NjoiOTQ1ODc4IjtzOjg6InVzZXJuYW1lIjtzOjk6ImFscGhha2luZyI7czo0OiJuYW1lIjtzOjEwOiJBbHBoYSBLaW5nIjtzOjU6ImVtYWlsIjtzOjI0OiJhYXl1c2h2ZXJtYTIwMEBnbWFpbC5jb20iO3M6NToicGhvbmUiO3M6OToiMTIzMTIzMjEzIjtzOjM6ImRvYiI7czoxMDoiMjAyNi0wNy0yOSI7czo3OiJjb3VudHJ5IjtzOjY6IkNhbmFkYSI7czoxMDoiaW1hZ2VfZGF0YSI7TjtzOjg6ImlkX3Byb29mIjtzOjQxOiJ1cGxvYWQvaWRfaW1hZ2UvaWRfaW1hZ2U2YTY5MjdkMDkwMGY2LnBuZyI7czoxMzoiYWRkcmVzc19wcm9vZiI7czo1MToidXBsb2FkL2FkZHJlc3NfcHJvb2YvYWRkcmVzc19wcm9vZjZhNjkyN2UwNTQyMmEucG5nIjtzOjg6InBhc3N3b3JkIjtzOjU6IjEyMzQ1IjtzOjY6InN0YXR1cyI7czo2OiJBY3RpdmUiO3M6MTM6ImF1dG9fd2l0aGRyYXciO047czoxNjoicGF5X2Vhcm5pbmdfYXV0byI7TjtzOjEyOiJtYXhfd2l0aGRyYXciO047czoxMjoiZGVtb19hY2NvdW50IjtOO3M6OToiYmxhY2tsaXN0IjtOO3M6MTA6ImFkbWluX25vdGUiO047czoxMDoiY3JlYXRlZF9hdCI7czoxOToiMjAyNi0wNy0yOCAyMjowMzoyOCI7czoxMDoidXBkYXRlZF9hdCI7czoxOToiMjAyNi0wNy0yOCAyMjowODozNSI7czo3OiJiYWxhbmNlIjtpOjA7czo2OiJmdW5kZWQiO2k6MDtzOjc6IndpdGhyYXciO2k6MDtzOjg6ImRlcG9zaXRlIjtpOjA7czoxNzoicmVmZXJyYWxzX2Vhcm5pbmciO2k6MDtzOjY6ImFzc2V0cyI7aTowO3M6NzoiRWFybmluZyI7aTowO3M6MTE6InJlZmVycmFsX2lkIjtOO3M6MTY6Im5vX3JlZmVycmFsX3VzZXIiO2k6MDtzOjk6ImlkX3N0YXR1cyI7aToyO3M6MTA6ImFkZF9zdGF0dXMiO2k6MjtzOjEwOiJlbWFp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', 1785962113);
 
 -- --------------------------------------------------------
 
@@ -3495,7 +3494,11 @@ INSERT INTO `transactions` (`id`, `user_id`, `subject`, `amount`, `status`, `tr_
 (2, '733271', 'Funds Deposit', '63.48', 'Credit', 'TestBTCTxid2iF4kk2K7FFN4rG1GKR2ejWg4zCzRR189WMxMiYbbJoiRhgGtCRFE', '1TestBTCAddressx1zoUWJ8CVAWYaDzg7e', '', 'BTC', '2026-07-24 22:09:06', '2026-07-24 22:09:06'),
 (3, '733271', 'Funds Deposit', '63.47', 'Credit', 'TestBTCTxidYHHwku7sdqAZo5jbbVBf8aDFBaZKqSB22xsvAuYGZVJAz87Xnx8mb', '1TestBTCAddressx1zoUWJ8CVAWYaDzg7e', '', 'BTC', '2026-07-24 22:15:09', '2026-07-24 22:15:09'),
 (4, '733271', 'Funds Deposit', '126.93', 'Credit', 'TestBTCTxid7ErKYFEzgwzPGFexhSu12Z6BCXBx7F24jKNKqVHWLxGJsdCUZPed9', '1TestBTCAddressx1zoUWJ8CVAWYaDzg7e', '', 'BTC', '2026-07-24 22:15:43', '2026-07-24 22:15:43'),
-(5, '733271', 'Funds Deposit', '63.47', 'Credit', 'TestBTCTxidtrohg76yuBTTYnaWsNtHXBypqgd8mb5CNcNtgiqduhpAD48q9L7c5', '1TestBTCAddressx1zoUWJ8CVAWYaDzg7e', '', 'BTC', '2026-07-24 22:18:12', '2026-07-24 22:18:12');
+(5, '733271', 'Funds Deposit', '63.47', 'Credit', 'TestBTCTxidtrohg76yuBTTYnaWsNtHXBypqgd8mb5CNcNtgiqduhpAD48q9L7c5', '1TestBTCAddressx1zoUWJ8CVAWYaDzg7e', '', 'BTC', '2026-07-24 22:18:12', '2026-07-24 22:18:12'),
+(6, '948296', 'USDT TRC20 Deposit', '10000', 'Reject', '12321321321321321321', 'USDT TRC20 Wallet', 'VaultisPay Balance', 'USDT', '2026-08-05 13:03:49', '2026-08-05 13:13:02'),
+(7, '948296', 'USDT TRC20 Deposit', '1000', 'Credit', '44124sacadasdasd', 'USDT TRC20 Wallet', 'VaultisPay Balance', 'USDT', '2026-08-05 13:14:14', '2026-08-05 13:18:04'),
+(8, '948296', 'USDT TRC20 Deposit', '300', 'Credit', 'sfsafsafsadsadsadasdsad', 'USDT TRC20 Wallet', 'VaultisPay Balance', 'USDT', '2026-08-05 14:28:40', '2026-08-05 14:29:09'),
+(9, '948296', 'Fund Withdrawal', '250', 'Debit', 'AD17859615601459', '948296', 'Admin', 'USDT', '2026-08-05 14:56:20', '2026-08-05 14:56:20');
 
 -- --------------------------------------------------------
 
@@ -3594,6 +3597,7 @@ CREATE TABLE `users` (
   `parent_id` varchar(100) DEFAULT NULL,
   `dlt_status` int(11) NOT NULL DEFAULT 0,
   `verify` int(11) NOT NULL DEFAULT 0,
+  `activation_status` tinyint(1) NOT NULL DEFAULT 0,
   `id_document` varchar(255) DEFAULT NULL,
   `photo` varchar(255) DEFAULT NULL,
   `id_type` varchar(30) DEFAULT NULL,
@@ -3607,8 +3611,9 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `user_id`, `username`, `name`, `email`, `phone`, `dob`, `country`, `image_data`, `id_proof`, `address_proof`, `password`, `status`, `auto_withdraw`, `pay_earning_auto`, `max_withdraw`, `demo_account`, `blacklist`, `admin_note`, `created_at`, `updated_at`, `balance`, `funded`, `withraw`, `deposite`, `referrals_earning`, `assets`, `Earning`, `referral_id`, `no_referral_user`, `id_status`, `add_status`, `email_auth`, `parent_id`, `dlt_status`, `verify`, `id_document`, `photo`, `id_type`, `address`, `btc_fund`, `eth_fund`, `usdt_fund`) VALUES
-(26, '945878', 'alphaking', 'Alpha King', 'aayushverma200@gmail.com', '123123213', '2026-07-29', 'Canada', NULL, 'upload/id_image/id_image6a6927d0900f6.png', 'upload/address_proof/address_proof6a6927e05422a.png', '12345', 'Active', NULL, NULL, NULL, NULL, NULL, NULL, '2026-07-28 16:33:28', '2026-07-28 16:38:35', 0, 0, 0, 0, 0, 0, 0, NULL, 0, 2, 2, 0, NULL, 0, 1, NULL, 'upload/photo/photo6a6927b989e02.png', 'Driver\'s License', 'asdasd', 0.00000000, 0, 0);
+INSERT INTO `users` (`id`, `user_id`, `username`, `name`, `email`, `phone`, `dob`, `country`, `image_data`, `id_proof`, `address_proof`, `password`, `status`, `auto_withdraw`, `pay_earning_auto`, `max_withdraw`, `demo_account`, `blacklist`, `admin_note`, `created_at`, `updated_at`, `balance`, `funded`, `withraw`, `deposite`, `referrals_earning`, `assets`, `Earning`, `referral_id`, `no_referral_user`, `id_status`, `add_status`, `email_auth`, `parent_id`, `dlt_status`, `verify`, `activation_status`, `id_document`, `photo`, `id_type`, `address`, `btc_fund`, `eth_fund`, `usdt_fund`) VALUES
+(26, '945878', 'alphaking', 'Alpha King', 'deleted_1785952334_aayushverma200@gmail.com', '123123213', '2026-07-29', 'Canada', NULL, 'upload/id_image/id_image6a6927d0900f6.png', 'upload/address_proof/address_proof6a6927e05422a.png', '12345', 'Active', NULL, NULL, NULL, NULL, NULL, NULL, '2026-07-28 16:33:28', '2026-08-05 12:22:14', 0, 0, 0, 0, 0, 0, 0, NULL, 0, 2, 2, 0, NULL, 1, 1, 0, NULL, 'upload/photo/photo6a6927b989e02.png', 'Driver\'s License', 'asdasd', 0.00000000, 0, 0),
+(27, '948296', 'alphaking', 'Alpha King', 'aayushverma200@gmail.com', '1234567890', '2026-08-05', 'Brazil', NULL, 'upload/id_image/id_image6a7380d78ffeb.png', 'upload/address_proof/address_proof6a7380e874495.png', '12345', 'Active', NULL, NULL, NULL, NULL, NULL, NULL, '2026-08-05 12:25:44', '2026-08-05 14:56:20', 0, 0, 250, 300, 0, 0, 0, NULL, 0, 2, 2, 0, NULL, 0, 0, 1, NULL, 'upload/photo/photo6a7379939d7e2.png', 'National ID', 'testing', 0.00000000, 0, 250);
 
 -- --------------------------------------------------------
 
@@ -3658,7 +3663,9 @@ CREATE TABLE `withrawals` (
 --
 
 INSERT INTO `withrawals` (`id`, `user_id`, `name`, `amount`, `extra`, `extra2`, `transaction_id`, `status`, `created_at`, `updated_at`) VALUES
-(1, '733271', 'sdasdsad', '100', NULL, NULL, 'AD17849192188784', '1', '2026-07-24 22:53:38', '2026-07-24 22:53:55');
+(1, '733271', 'sdasdsad', '100', NULL, NULL, 'AD17849192188784', '1', '2026-07-24 22:53:38', '2026-07-24 22:53:55'),
+(2, '948296', 'Crypto (TRC20)', '200', '{\"method\":\"Crypto\",\"network\":\"TRC20\",\"wallet_address\":\"adfasdsadasdasdasdasdsad\",\"rejection_reason\":\"sdgafdaf asd asd sad asf w fa da fddas das das\"}', NULL, 'AD17859611456183', '3', '2026-08-05 14:49:05', '2026-08-05 14:54:41'),
+(3, '948296', 'Crypto (TRC20)', '250', '{\"method\":\"Crypto\",\"network\":\"TRC20\",\"wallet_address\":\"asggdfafasdsafas sa sfDsdasdasdasdasd\"}', NULL, 'AD17859615601459', '1', '2026-08-05 14:56:00', '2026-08-05 14:56:20');
 
 --
 -- Indexes for dumped tables
@@ -3929,7 +3936,7 @@ ALTER TABLE `configs`
 -- AUTO_INCREMENT for table `deposite`
 --
 ALTER TABLE `deposite`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -3965,13 +3972,13 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `kyc`
 --
 ALTER TABLE `kyc`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `notifications`
@@ -3995,7 +4002,7 @@ ALTER TABLE `stocks`
 -- AUTO_INCREMENT for table `transactions`
 --
 ALTER TABLE `transactions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `transak_orders`
@@ -4013,7 +4020,7 @@ ALTER TABLE `transfers`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT for table `wallets`
@@ -4025,7 +4032,7 @@ ALTER TABLE `wallets`
 -- AUTO_INCREMENT for table `withrawals`
 --
 ALTER TABLE `withrawals`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

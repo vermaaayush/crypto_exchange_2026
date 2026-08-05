@@ -415,7 +415,7 @@ try {
         try {
             $trx = new Transaction();
             $trx->user_id = $u_info->user_id;
-            $trx->subject = 'Admin Fund Add';
+            $trx->subject = 'USDT credit';
             $trx->sent_from = 'Admin';
             $trx->sent_to = $u_info->user_id;
             $trx->currency = 'USDT';
@@ -584,7 +584,6 @@ try {
             return redirect('deposits')->with('error', 'Associated user account not found for user ID: ' . $user_id);
         }
 
-        $u->balance = (float)($u->balance ?? 0) + (float)$amount;
         if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'deposite')) {
             $u->deposite = (float)($u->deposite ?? 0) + (float)$amount;
         }
@@ -607,7 +606,7 @@ try {
         try {
             $trx = new Transaction();
             $trx->user_id = $depo->user_id;
-            $trx->subject = 'Funds Deposit';
+            $trx->subject = 'USDT credit';
             $trx->amount = $amount;
             $trx->status = 'Credit';
             $trx->currency = 'USDT';
@@ -699,6 +698,7 @@ try {
         $cfg->address = $request->input('address');
         $cfg->email = $request->input('email');
         $cfg->licence_key = $request->input('key');
+        $cfg->maintenance_mode = $request->has('maintenance_mode') ? 1 : 0;
 
 
         $cfg->update();
@@ -854,6 +854,65 @@ try {
         }
 
         return redirect('withrawals')->with('success', 'Withdrawal approved successfully');
+    }
+
+    public function reject_withdrawal(Request $request, $id)
+    {
+        $depo = Withrawal::find($id);
+
+        if (!$depo) {
+            return redirect('withrawals')->with('error', 'Withdrawal record not found.');
+        }
+
+        if ($depo->status != 0) {
+            return redirect('withrawals')->with('error', 'Only pending withdrawals can be rejected.');
+        }
+
+        $user_id = $depo->user_id;
+        $u = User::where('user_id', $user_id)->first();
+
+        if (!$u) {
+            return redirect('withrawals')->with('error', 'User account not found.');
+        }
+
+        // Set status to 3 (Rejected)
+        $depo->status = 3;
+
+        // Save rejection reason in extra JSON
+        $reason = $request->input('reason', 'No reason provided');
+        $extraData = [];
+        if (!empty($depo->extra)) {
+            $extraData = json_decode($depo->extra, true) ?? [];
+        }
+        $extraData['rejection_reason'] = $reason;
+        $depo->extra = json_encode($extraData);
+        $depo->save();
+
+        // Send withdrawal rejection email
+        if (!empty($u->email)) {
+            $subject = 'Withdrawal Request Rejected';
+            $email = $u->email;
+            $amount = (float) $depo->amount;
+            $trId = !empty($depo->transaction_id) ? $depo->transaction_id : ('WD' . time());
+
+            try {
+                Mail::send('emails.withdrawal_status', [
+                    'subject' => $subject,
+                    'name' => $u->name ?? 'Valued Customer',
+                    'email' => $u->email,
+                    'amount' => $amount,
+                    'transaction_id' => $trId,
+                    'status' => 'Rejected',
+                    'reason' => $reason
+                ], function ($message) use ($email, $subject) {
+                    $message->to($email)->subject($subject);
+                });
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error('Withdrawal rejection email error: ' . $e->getMessage());
+            }
+        }
+
+        return redirect('withrawals')->with('success', 'Withdrawal rejected successfully');
     }
 
     public function admin_logout()
@@ -1156,6 +1215,18 @@ try {
         $u->id_status = 2;
         $u->update();
 
+        try {
+            $email = $u->email;
+            $subject = 'Identity Verification Approved';
+            \Illuminate\Support\Facades\Mail::send('emails.notification', [
+                'msg' => "Hello {$u->name},\n\nGood news! Your Identity Verification document has been reviewed and approved successfully.",
+            ], function ($message) use ($email, $subject) {
+                $message->to($email)->subject($subject);
+            });
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Email failed: ' . $e->getMessage());
+        }
+
         return redirect()->back()->with('success', 'Identity verification approved.');
     
     }
@@ -1172,6 +1243,18 @@ try {
         $u->id_status = 3;
         $u->update();
 
+        try {
+            $email = $u->email;
+            $subject = 'Identity Verification Rejected';
+            \Illuminate\Support\Facades\Mail::send('emails.notification', [
+                'msg' => "Hello {$u->name},\n\nUnfortunately, your Identity Verification document was rejected. Please review our requirements and submit a valid document.",
+            ], function ($message) use ($email, $subject) {
+                $message->to($email)->subject($subject);
+            });
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Email failed: ' . $e->getMessage());
+        }
+
         return redirect()->back()->with('success', 'Identity verification rejected.');
     
     }
@@ -1187,6 +1270,18 @@ try {
         $u->add_status = 2;
         $u->update();
 
+        try {
+            $email = $u->email;
+            $subject = 'Address Verification Approved';
+            \Illuminate\Support\Facades\Mail::send('emails.notification', [
+                'msg' => "Hello {$u->name},\n\nGood news! Your Address Verification document has been reviewed and approved successfully.",
+            ], function ($message) use ($email, $subject) {
+                $message->to($email)->subject($subject);
+            });
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Email failed: ' . $e->getMessage());
+        }
+
         return redirect()->back()->with('success', 'Address verification approved.');
     
     }
@@ -1201,6 +1296,18 @@ try {
 
         $u->add_status = 3;
         $u->update();
+
+        try {
+            $email = $u->email;
+            $subject = 'Address Verification Rejected';
+            \Illuminate\Support\Facades\Mail::send('emails.notification', [
+                'msg' => "Hello {$u->name},\n\nUnfortunately, your Address Verification document was rejected. Please review our requirements and submit a valid document.",
+            ], function ($message) use ($email, $subject) {
+                $message->to($email)->subject($subject);
+            });
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Email failed: ' . $e->getMessage());
+        }
 
         return redirect()->back()->with('success', 'Address verification rejected.');
     
@@ -1287,7 +1394,23 @@ public function searchdeposit(Request $request)
     ]);
 }
 
+    public function resetDatabase(Request $request)
+    {
+        \Illuminate\Support\Facades\DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        \App\Models\User::truncate();
+        \App\Models\Deposite::truncate();
+        \App\Models\Withrawal::truncate();
+        \App\Models\Transaction::truncate();
+        \App\Models\Transfer::truncate();
+        \App\Models\Kyc::truncate();
+        \App\Models\TransakOrder::truncate();
+        \App\Models\BlockonomicsPayment::truncate();
+        \App\Models\Iplog::truncate();
+        \App\Models\Notification::truncate();
+        \App\Models\Wallet::truncate();
+        \Illuminate\Support\Facades\DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
+        return redirect()->back()->with('success', 'Database has been reset successfully. Fresh build ready.');
+    }
 
-    
 }

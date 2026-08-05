@@ -23,7 +23,7 @@
         <a href="/admin_dashboard" class="flex items-center gap-2.5 min-w-0">
             @if($brandLogo)
                 <div class="brand-logo-card flex items-center justify-center transition-all">
-                    <img src="{{ asset($brandLogo) }}?v={{ filemtime(public_path($brandLogo)) }}" alt="{{ $brandName }}" class="h-8 max-h-8 w-auto max-w-[170px] object-contain">
+                    <img src="{{ asset($brandLogo) }}?v={{ @filemtime(public_path($brandLogo)) }}" alt="{{ $brandName }}" class="h-8 max-h-8 w-auto max-w-[170px] object-contain">
                 </div>
             @else
                 <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-gradient shadow-glow">

@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'signup',
             '/signup',
         ]);
+        $middleware->appendToGroup('web', \App\Http\Middleware\MaintenanceMiddleware::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

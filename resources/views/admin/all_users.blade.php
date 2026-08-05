@@ -39,7 +39,7 @@
     </div>
     <div class="card-content">
         <div class="card-body">
-            <div class="table-responsive">
+            <div class="table-responsive" style="min-height: 400px;">
                       <table id="users-contacts" class="table table-white-space table-bordered row-grouping display no-wrap icheck table-middle" >
                           <thead>
                               <tr>
@@ -49,14 +49,19 @@
                                   <th>Current Balance</th>
                                   <th>Status</th>
                                   <th>Verification</th>
-                                 
                                   <th>Actions</th>
                               </tr>
                           </thead>
                           <tbody style="padding-bottom:200px"  id="user-list"> 
                             @foreach ($users as $user)
                             <tr>
-                              <td>{{ $user->user_id }}</td>
+                              <td>
+                                {{ $user->user_id }}
+                                <br><span class="text-muted" style="font-size: 0.85em;">{{ $user->created_at ? $user->created_at->format('d M Y') : 'N/A' }}</span>
+                                @if ($user->status == 'Suspended')
+                                  <br><span class="badge badge-danger badge-sm" style="font-size: 0.75em; padding: 2px 4px;">Blocked</span>
+                                @endif
+                              </td>
                               <td>
                                 <div class="media">
                                   @if (!empty($user->photo))
@@ -84,10 +89,10 @@
                                 {{ number_format($user->btc_fund + $user->eth_fund + $user->usdt_fund) }} USDT
                               </td>
                               <td>
-                                @if ($user->status == 'Active')
-                                  <span style="color: green">{{ $user->status }}</span>
+                                @if ($user->activation_status == 1)
+                                  <span style="color: green">Active</span>
                                 @else
-                                  <span style="color:red">{{ $user->status }}</span>
+                                  <span style="color: orange">Pending</span>
                                 @endif
                               </td>
                               <td>

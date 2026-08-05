@@ -71,6 +71,16 @@
                         </div>
 
                           <div class="form-group row">
+                            <label class="col-md-3 label-control" for="maintenance_mode">Maintenance Mode</label>
+                            <div class="col-md-9">
+                              <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="maintenance_mode" name="maintenance_mode" value="1" {{ $cfg->maintenance_mode ? 'checked' : '' }}>
+                                <label class="custom-control-label" for="maintenance_mode">Enable Maintenance Mode (disables the frontend for non-admins)</label>
+                              </div>
+                            </div>
+                        </div>
+
+                          <div class="form-group row">
                               <label class="col-md-3 label-control" for="projectinput4">Company Logo</label>
                               <div class="col-md-9">
                                 <img src="{{$cfg->logo}}" width="200" alt="">

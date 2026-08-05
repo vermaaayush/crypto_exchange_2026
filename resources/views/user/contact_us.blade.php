@@ -40,7 +40,7 @@
             <a href="/" class="flex items-center gap-2.5 min-w-0">
                 @if($brandLogo)
                     <div class="brand-logo-card flex items-center justify-center transition-all">
-                        <img src="{{ asset($brandLogo) }}?v={{ filemtime(public_path($brandLogo)) }}" alt="VaultisPay" class="h-8 max-h-8 w-auto max-w-[170px] object-contain">
+                        <img src="{{ asset($brandLogo) }}?v={{ @filemtime(public_path($brandLogo)) }}" alt="VaultisPay" class="h-8 max-h-8 w-auto max-w-[170px] object-contain">
                     </div>
                 @else
                     <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-gradient shadow-glow"><span class="font-display font-extrabold text-white">V</span></span>
@@ -214,7 +214,7 @@
                 <div class="flex items-center gap-3">
                     @if($brandLogo)
                         <div class="brand-logo-card inline-flex items-center justify-center transition-all">
-                            <img src="{{ asset($brandLogo) }}?v={{ filemtime(public_path($brandLogo)) }}" alt="VaultisPay" class="h-7 max-h-7 w-auto max-w-[150px] object-contain">
+                            <img src="{{ asset($brandLogo) }}?v={{ @filemtime(public_path($brandLogo)) }}" alt="VaultisPay" class="h-7 max-h-7 w-auto max-w-[150px] object-contain">
                         </div>
                     @else
                         <div class="flex items-center gap-2">

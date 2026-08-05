@@ -18,19 +18,28 @@ class EnsureKycVerified
             $user = $userId ? User::find($userId) : null;
         }
 
-        if ($user?->isKycVerified()) {
-            return $next($request);
+        if (!$user?->isKycVerified()) {
+            $message = 'Complete identity and address verification to unlock transfers and withdrawals.';
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => $message,
+                    'verification_url' => url('/authentication'),
+                ], 403);
+            }
+            return redirect('/authentication')->with('error', $message);
         }
 
-        $message = 'Complete identity and address verification to unlock transfers and withdrawals.';
-
-        if ($request->expectsJson()) {
-            return response()->json([
-                'message' => $message,
-                'verification_url' => url('/authentication'),
-            ], 403);
+        if (!$user?->activation_status) {
+            $message = 'Account activation pending. Please complete the activation process to unlock transfers and withdrawals.';
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => $message,
+                    'activation_url' => url('/activation'),
+                ], 403);
+            }
+            return redirect('/activation')->with('error', $message);
         }
 
-        return redirect('/authentication')->with('error', $message);
+        return $next($request);
     }
 }

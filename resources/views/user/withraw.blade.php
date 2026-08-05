@@ -58,10 +58,65 @@
                     <p id="amount-error" class="mt-1.5 hidden text-xs text-negative">Amount exceeds your available balance.</p>
                 </div>
 
-                {{-- Destination (stored as `name`) --}}
-                <div>
-                    <label for="name" class="field-label" id="dest-label">Wallet address</label>
-                    <input type="text" name="name" id="name" placeholder="Enter your wallet address" class="input" required>
+                <input type="hidden" name="method" id="withdrawal_method" value="Crypto">
+
+                {{-- Crypto Details --}}
+                <div id="crypto-fields" class="space-y-4 field-group">
+                    <div>
+                        <label for="network" class="field-label">Network</label>
+                        <select name="network" id="network" class="input">
+                            <option value="TRC20">TRC20 (Tron)</option>
+                            <option value="ERC20">ERC20 (Ethereum)</option>
+                            <option value="BEP20">BEP20 (Binance Smart Chain)</option>
+                            <option value="BTC">BTC (Bitcoin)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="wallet_address" class="field-label">Wallet Address</label>
+                        <input type="text" name="wallet_address" id="wallet_address" placeholder="Enter your wallet address" class="input">
+                    </div>
+                </div>
+
+                {{-- Bank Details --}}
+                <div id="bank-fields" class="space-y-4 hidden field-group">
+                    <div>
+                        <label for="bank_name" class="field-label">Bank Name</label>
+                        <input type="text" name="bank_name" id="bank_name" placeholder="Enter your bank name" class="input">
+                    </div>
+                    <div>
+                        <label for="account_name" class="field-label">Account Holder Name</label>
+                        <input type="text" name="account_name" id="account_name" placeholder="Enter account holder name" class="input">
+                    </div>
+                    <div>
+                        <label for="account_number" class="field-label">Account Number</label>
+                        <input type="text" name="account_number" id="account_number" placeholder="Enter account number" class="input">
+                    </div>
+                    <div>
+                        <label for="swift_iban" class="field-label">SWIFT / IBAN</label>
+                        <input type="text" name="swift_iban" id="swift_iban" placeholder="Enter SWIFT or IBAN code" class="input">
+                    </div>
+                </div>
+
+                {{-- Card Details --}}
+                <div id="card-fields" class="space-y-4 hidden field-group">
+                    <div>
+                        <label for="cardholder_name" class="field-label">Cardholder Name</label>
+                        <input type="text" name="cardholder_name" id="cardholder_name" placeholder="Enter cardholder name" class="input">
+                    </div>
+                    <div>
+                        <label for="card_number" class="field-label">Card Number</label>
+                        <input type="text" name="card_number" id="card_number" placeholder="Enter card number" class="input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="expiry_date" class="field-label">Expiry Date</label>
+                            <input type="text" name="expiry_date" id="expiry_date" placeholder="MM/YY" class="input">
+                        </div>
+                        <div>
+                            <label for="cvv" class="field-label">CVV</label>
+                            <input type="text" name="cvv" id="cvv" placeholder="123" class="input">
+                        </div>
+                    </div>
                 </div>
 
                 <button type="submit" class="btn-gradient w-full py-3 text-[15px]" id="submit-btn">Request withdrawal</button>
@@ -87,19 +142,36 @@
     (function () {
         var balance = {{ $balance }};
         var seg = document.getElementById('method-seg');
-        var destLabel = document.getElementById('dest-label');
-        var destInput = document.getElementById('name');
         var amount = document.getElementById('amount');
         var amountErr = document.getElementById('amount-error');
         var form = document.getElementById('withdraw-form');
 
-        // Method switch adjusts destination label/placeholder
+        // Method switch adjusts visible field groups
+        var methodInput = document.getElementById('withdrawal_method');
+        
+        // Initial setup for required attributes
+        document.getElementById('crypto-fields').querySelectorAll('input, select').forEach(function(input) { input.setAttribute('required', 'required'); });
+
         seg.querySelectorAll('[data-method]').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 seg.querySelectorAll('[data-method]').forEach(function (b) { b.classList.remove('tab-active'); });
                 btn.classList.add('tab-active');
-                destLabel.textContent = btn.getAttribute('data-label');
-                destInput.placeholder = btn.getAttribute('data-ph');
+                
+                var method = btn.getAttribute('data-method');
+                methodInput.value = method;
+                
+                // Hide all and remove required
+                document.querySelectorAll('.field-group').forEach(function(el) {
+                    el.classList.add('hidden');
+                    el.querySelectorAll('input, select').forEach(function(input) { input.removeAttribute('required'); });
+                });
+                
+                // Show selected and add required
+                var activeGroup = document.getElementById(method.toLowerCase() + '-fields');
+                if (activeGroup) {
+                    activeGroup.classList.remove('hidden');
+                    activeGroup.querySelectorAll('input, select').forEach(function(input) { input.setAttribute('required', 'required'); });
+                }
             });
         });
 

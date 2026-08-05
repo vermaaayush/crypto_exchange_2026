@@ -37,17 +37,19 @@
                 <div class="absolute inset-0 bg-brand-radial opacity-60"></div>
             </div>
 
-            <div class="relative flex items-center gap-3">
-                @if($brandLogo)
-                    <div class="brand-logo-card flex items-center justify-center transition-all">
-                        <img src="{{ asset($brandLogo) }}?v={{ filemtime(public_path($brandLogo)) }}" alt="{{ $brandName }}" class="h-9 max-h-9 w-auto max-w-[190px] object-contain">
-                    </div>
-                @else
-                    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-gradient shadow-glow">
-                        <span class="font-display text-lg font-extrabold text-white">{{ strtoupper(substr($brandName,0,1)) }}</span>
-                    </span>
-                    <span class="font-display text-xl font-extrabold">{{ $brandName }}</span>
-                @endif
+            <div class="relative">
+                <a href="/" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                    @if($brandLogo)
+                        <div class="brand-logo-card flex items-center justify-center transition-all">
+                            <img src="{{ asset($brandLogo) }}?v={{ @filemtime(public_path($brandLogo)) }}" alt="{{ $brandName }}" class="h-9 max-h-9 w-auto max-w-[190px] object-contain">
+                        </div>
+                    @else
+                        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-gradient shadow-glow">
+                            <span class="font-display text-lg font-extrabold text-white">{{ strtoupper(substr($brandName,0,1)) }}</span>
+                        </span>
+                        <span class="font-display text-xl font-extrabold">{{ $brandName }}</span>
+                    @endif
+                </a>
             </div>
 
             <div class="relative max-w-md">
@@ -83,15 +85,17 @@
         <main class="relative flex min-h-screen flex-col items-center justify-center px-5 py-10 sm:px-8">
 
             {{-- mobile brand --}}
-            <div class="mb-8 flex items-center gap-2.5 lg:hidden">
-                @if($brandLogo)
-                    <img src="{{ asset($brandLogo) }}" alt="{{ $brandName }}" class="h-8 w-auto max-w-[150px] object-contain">
-                @else
-                    <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-                        <span class="font-display text-base font-extrabold text-white">{{ strtoupper(substr($brandName,0,1)) }}</span>
-                    </span>
-                    <span class="font-display text-lg font-extrabold">{{ $brandName }}</span>
-                @endif
+            <div class="mb-8 lg:hidden">
+                <a href="/" class="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
+                    @if($brandLogo)
+                        <img src="{{ asset($brandLogo) }}" alt="{{ $brandName }}" class="h-8 w-auto max-w-[150px] object-contain">
+                    @else
+                        <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-gradient shadow-glow">
+                            <span class="font-display text-base font-extrabold text-white">{{ strtoupper(substr($brandName,0,1)) }}</span>
+                        </span>
+                        <span class="font-display text-lg font-extrabold">{{ $brandName }}</span>
+                    @endif
+                </a>
             </div>
 
             <div class="w-full @yield('form-width', 'max-w-md') animate-fade-up">

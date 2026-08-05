@@ -47,6 +47,7 @@ Route::middleware([Admin_Auth::class])->group(function () {
     Route::post('/update_usdt_wallet', [AdminController::class, 'update_usdt_wallet']);
     Route::get('/withrawals', [AdminController::class, 'withrawals']);
     Route::get('/app_withdrawal/{id}', [AdminController::class, 'app_withdrawal']);
+    Route::post('/reject_withdrawal/{id}', [AdminController::class, 'reject_withdrawal']);
     Route::get('/admin_logout', [AdminController::class, 'admin_logout']);
     Route::get('/access_control', [AdminController::class, 'access_control']);
     Route::post('/access_control', [AdminController::class, 'update_access_control']);
@@ -144,6 +145,8 @@ Route::post('/reset-password', [UserController::class, 'resetPassword']);
 Route::middleware([User_Auth::class])->group(function () {
 
     Route::get('/dashboard', [UserController::class, 'dashboard']);
+    Route::get('/activation', [UserController::class, 'activation_page']);
+    Route::post('/activation/pay', [UserController::class, 'activate_account']);
     Route::get('/authentication', [UserController::class, 'authentication']);
     Route::redirect('/auth', '/authentication');
     Route::post('/id_verification', [UserController::class, 'id_verification']);

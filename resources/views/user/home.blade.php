@@ -22,6 +22,20 @@
         })();
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6a739e206f0e171d3aa78790/1jv9q3clt';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
 </head>
 <body class="min-h-screen antialiased relative font-sans text-content selection:bg-primary selection:text-white overflow-x-hidden">
 
@@ -41,7 +55,7 @@
             <a href="/" class="flex items-center gap-2.5 min-w-0">
                 @if($brandLogo)
                     <div class="brand-logo-card flex items-center justify-center transition-all">
-                        <img src="{{ asset($brandLogo) }}?v={{ filemtime(public_path($brandLogo)) }}" alt="VaultisPay" class="h-12 max-h-12 w-auto max-w-[240px] object-contain">
+                        <img src="{{ asset($brandLogo) }}?v={{ @filemtime(public_path($brandLogo)) }}" alt="VaultisPay" class="h-12 max-h-12 w-auto max-w-[240px] object-contain">
                     </div>
                 @else
                     <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-gradient shadow-glow"><span class="font-display font-extrabold text-white">V</span></span>
@@ -626,7 +640,7 @@
                 <div class="col-span-2 md:col-span-1 space-y-3">
                     @if($brandLogo)
                         <div class="brand-logo-card inline-flex items-center justify-center transition-all">
-                            <img src="{{ asset($brandLogo) }}?v={{ filemtime(public_path($brandLogo)) }}" alt="VaultisPay" class="h-7 max-h-7 w-auto max-w-[150px] object-contain">
+                            <img src="{{ asset($brandLogo) }}?v={{ @filemtime(public_path($brandLogo)) }}" alt="VaultisPay" class="h-7 max-h-7 w-auto max-w-[150px] object-contain">
                         </div>
                     @else
                         <div class="flex items-center gap-2">

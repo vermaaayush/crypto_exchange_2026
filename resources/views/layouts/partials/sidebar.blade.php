@@ -11,6 +11,7 @@
 
     $fundsOpen    = $active('deposite_funds', 'all_deposite', 'withraw_funds', 'all_withrawal', 'bank_wire', 'crypto_pay', 'deposite_req');
     $transferOpen = $active('transfer', 'all_transfer', 'success_transfer*');
+    $u_info = request()->attributes->get('authenticated_user');
 @endphp
 
 <aside id="app-sidebar"
@@ -23,7 +24,7 @@
         <a href="/dashboard" class="flex items-center gap-2.5 min-w-0">
             @if($brandLogo)
                 <div class="brand-logo-card flex items-center justify-center transition-all">
-                    <img src="{{ asset($brandLogo) }}?v={{ filemtime(public_path($brandLogo)) }}" alt="{{ $brandName }}" class="h-8 max-h-8 w-auto max-w-[170px] object-contain">
+                    <img src="{{ asset($brandLogo) }}?v={{ @filemtime(public_path($brandLogo)) }}" alt="{{ $brandName }}" class="h-8 max-h-8 w-auto max-w-[170px] object-contain">
                 </div>
             @else
                 <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-gradient shadow-glow">
@@ -52,6 +53,14 @@
             <span>Verification</span>
             <span class="ml-auto h-2 w-2 rounded-full {{ $isKycVerified ? 'bg-positive' : 'bg-warning' }}" title="{{ $isKycVerified ? 'Verified' : 'Verification required' }}"></span>
         </a>
+
+        @if($isKycVerified && $u_info)
+        <a href="/activation" class="{{ $linkBase }} {{ $active('activation') ? $linkActive : $linkIdle }}">
+            <x-icon name="bell" />
+            <span>Activation</span>
+            <span class="ml-auto h-2 w-2 rounded-full {{ $u_info->activation_status ? 'bg-positive' : 'bg-warning' }}" title="{{ $u_info->activation_status ? 'Activated' : 'Activation required' }}"></span>
+        </a>
+        @endif
 
         <p class="px-3 pb-1.5 pt-4 text-[10px] font-semibold uppercase tracking-widest text-faint">Wealth</p>
 

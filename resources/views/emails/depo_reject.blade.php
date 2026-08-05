@@ -1,7 +1,7 @@
 @extends('emails.layout')
 @php
     $base = rtrim(optional(\App\Models\Config::first())->url ?? env('APP_URL') ?? '', '/');
-    $amtFmt = isset($amount) ? '$' . number_format((float) str_replace(',', '', $amount), 2) : null;
+    $amtFmt = isset($amount) ? $amount : null;
     $introAmt = $amtFmt ? ' of ' . $amtFmt : '';
 @endphp
 

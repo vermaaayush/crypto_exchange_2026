@@ -28,15 +28,45 @@
     @endif
 
     @unless($u_info->isKycVerified())
-        <div class="mb-5 flex flex-col gap-3 rounded-2xl border border-warning/30 bg-warning/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between animate-pulse-subtle">
+        @if($u_info->id_status == 1 || $u_info->add_status == 1)
+            <div class="mb-5 flex flex-col gap-3 rounded-2xl border border-warning/30 bg-warning/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between animate-pulse-subtle">
+                <div class="flex items-center gap-3">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-warning/15 text-warning">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="font-semibold text-sm">KYC Pending Approval</p>
+                        <p class="text-xs text-muted">Your verification documents are currently being reviewed by our team.</p>
+                    </div>
+                </div>
+                <a href="/authentication" class="btn-primary shrink-0">View Status</a>
+            </div>
+        @else
+            <div class="mb-5 flex flex-col gap-3 rounded-2xl border border-warning/30 bg-warning/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between animate-pulse-subtle">
+                <div class="flex items-center gap-3">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-warning/15 text-warning"><x-icon name="lock" class="h-5 w-5"/></span>
+                    <div>
+                        <p class="font-semibold text-sm">Verification required</p>
+                        <p class="text-xs text-muted">Complete verification to unlock all transfer and withdrawal features.</p>
+                    </div>
+                </div>
+                <a href="/authentication" class="btn-primary shrink-0">Complete verification</a>
+            </div>
+        @endif
+    @endunless
+
+    @if($u_info->isKycVerified() && !$u_info->activation_status)
+        <div class="mb-5 flex flex-col gap-3 rounded-2xl border border-primary/30 bg-primary/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between cursor-pointer transition hover:bg-primary/20" onclick="window.location.href='/activation'">
             <div class="flex items-center gap-3">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-warning/15 text-warning"><x-icon name="lock" class="h-5 w-5"/></span>
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/20 text-primary"><x-icon name="bell" class="h-5 w-5"/></span>
                 <div>
-                    <p class="font-semibold text-sm">Verification required</p>
-                    <p class="text-xs text-muted">Complete verification to unlock all transfer and withdrawal features.</p>
+                    <p class="font-semibold text-sm">Activation Pending!!!</p>
+                    <p class="text-xs text-muted">Account setup administrative charges. This activation serves as a transactional verification. Also be used for money exchange from crypto to your current bank currency.</p>
                 </div>
             </div>
-            <a href="/authentication" class="btn-primary shrink-0">Complete verification</a>
+            <a href="/activation" class="btn-primary shrink-0" style="background: #000; color: #fff; padding: 8px 16px; border-radius: 8px;">Proceed to Complete Account Activation</a>
         </div>
     @endunless
 
